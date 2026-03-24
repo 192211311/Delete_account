@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account - DietHive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 50%, #edf7ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #1c2b4a;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 950px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(40, 74, 140, 0.16);
+    }
+
+    .left-panel {
+      background: linear-gradient(160deg, #5b7cff 0%, #7b61ff 50%, #4aa8ff 100%);
+      color: #fff;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    .small-title {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .left-panel h1 {
+      font-size: 34px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .left-panel p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.92);
+      max-width: 420px;
+    }
+
+    .feature-box {
+      margin-top: 28px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 18px;
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-box h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .feature-box ul {
+      padding-left: 18px;
+    }
+
+    .feature-box li {
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .right-panel {
+      padding: 46px 38px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: #24345a;
+      margin-bottom: 10px;
+    }
+
+    .form-subtitle {
+      font-size: 15px;
+      color: #64748b;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1.5px solid #d8e3ff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      background: #f8fbff;
+      color: #1e293b;
+      outline: none;
+      transition: 0.25s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #6c63ff;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.10);
+    }
+
+    textarea {
+      resize: none;
+      min-height: 110px;
+    }
+
+    .note {
+      background: #f3f7ff;
+      border: 1px solid #dbe6ff;
+      color: #48607f;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      margin-top: 6px;
+      border: none;
+      outline: none;
+      background: linear-gradient(135deg, #5b7cff, #7b61ff);
+      color: #fff;
+      padding: 15px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 10px 24px rgba(91, 124, 255, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(91, 124, 255, 0.30);
+    }
+
+    .success-box {
+      display: none;
+      margin-top: 22px;
+      background: #eefcf4;
+      border: 1px solid #c8efd7;
+      color: #1e6b42;
+      border-radius: 16px;
+      padding: 18px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 860px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .left-panel,
+      .right-panel {
+        padding: 34px 24px;
+      }
+
+      .left-panel h1 {
+        font-size: 28px;
+      }
+
+      .form-title {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="left-panel">
+      <div class="logo">DietHive</div>
+      <div class="small-title">Account Support Portal</div>
+      <h1>Delete Your DietHive Account</h1>
+      <p>
+        We are sorry to see you leave DietHive. If you would like to permanently delete your account,
+        please submit the request form. This will remove your account details and associated progress
+        from our system after verification.
+      </p>
+
+      <div class="feature-box">
+        <h3>Before you continue</h3>
+        <ul>
+          <li>Your active goals, habits, and progress history may be permanently removed.</li>
+          <li>Your motivational preferences and account-linked data may no longer be recoverable.</li>
+          <li>Please ensure this request is made by the account owner.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <h2 class="form-title">Account Deletion Request</h2>
+      <p class="form-subtitle">
+        Submit the details below to request permanent deletion of your DietHive account.
+      </p>
+
+      <form id="deleteForm">
+        <div class="input-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your registered email" required />
+        </div>
+
+        <div class="input-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="Enter your phone number" required />
+        </div>
+
+        <div class="input-group">
+          <label for="reason">Reason for Deletion (Optional)</label>
+          <textarea id="reason" placeholder="Tell us why you want to delete your DietHive account"></textarea>
+        </div>
+
+        <div class="note">
+          Note: After submitting your request, our team will verify the details and process the account deletion request within 3–5 working days.
+        </div>
+
+        <button type="submit" class="btn">Delete Account</button>
+      </form>
+
+      <div class="success-box" id="successBox">
+        <strong>Your DietHive account deletion request has been received.</strong><br>
+        Our team will process it within 3–5 working days after verification.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("deleteForm");
+    const successBox = document.getElementById("successBox");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      form.style.display = "none";
+      successBox.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
